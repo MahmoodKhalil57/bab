@@ -1,0 +1,36 @@
+name: Deploy Bāb to Cloudflare Pages
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      deployments: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - name: Install
+        run: bun install
+        working-directory: packages/app
+      - name: Build
+        env:
+          VITE_SANAD_URL: ${{ vars.SANAD_URL }}
+        run: bun run build
+        working-directory: packages/app
+      - name: Deploy to Cloudflare Pages
+        uses: cloudflare/pages-action@v1
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          projectName: bab
+          directory: packages/app/dist
+          gitHubToken: ${{ secrets.GITHUB_TOKEN }}

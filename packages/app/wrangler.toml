@@ -1,0 +1,21 @@
+# Cloudflare Pages config for Bāb SPA
+# Operator: edit `name` after creating the CF Pages project,
+#   then `bunx wrangler pages deploy packages/app/dist --project-name <name>`
+name = "bab"
+compatibility_date = "2026-04-28"
+
+# Pages-specific build output
+pages_build_output_dir = "./dist"
+
+# Environment vars (set per-environment in CF dashboard or via `wrangler pages deployment ...`):
+# - VITE_SANAD_URL: backend Sanad URL
+#   dev:     http://localhost:4096
+#   preview: https://sanad-staging.<your-account>.workers.dev (or tunnel)
+#   prod:    https://sanad.<your-domain>
+
+[env.preview]
+# Optional: env-specific overrides
+# vars = { VITE_SANAD_URL = "https://sanad-staging.example.com" }
+
+[env.production]
+# vars = { VITE_SANAD_URL = "https://sanad.example.com" }

@@ -1,0 +1,24 @@
+# local-only artifacts
+.env
+.env.local
+.env*.local
+node_modules/
+dist/
+build/
+.opencode/
+.claude/
+
+# editors
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# agent run artifacts
+runs/
+*.pem
+*.key
+__pycache__/
+*.pyc
+.venv/
+venv/
